@@ -524,6 +524,18 @@ function test_connect_callback_pool() {
     });
 }
 
+function test_removed_declarations() {
+    const pool = new sql.ConnectionPool(config);
+    // @ts-expect-error
+    sql.DRIVERS;
+    // @ts-expect-error
+    pool.driver;
+    // @ts-expect-error
+    new sql.Request(pool).transaction;
+    // @ts-expect-error
+    new sql.PreparedStatement(pool).transaction;
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
@@ -749,7 +761,6 @@ function test_request_to_readable_stream() {
 
 function test_set_request_options() {
     const request = new sql.Request();
-    request.multiple = true;
     request.stream = true;
     request.arrayRowMode = true;
 

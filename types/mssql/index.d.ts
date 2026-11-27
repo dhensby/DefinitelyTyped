@@ -157,7 +157,6 @@ export declare var TYPES: {
 export declare function getTypeByValue(value: unknown): () => ISqlType;
 
 export declare var MAX: number;
-export declare var fix: boolean;
 export declare var Promise: any;
 
 interface IMap extends Array<{ js: any; sql: any }> {
@@ -169,7 +168,6 @@ export declare var map: IMap;
 /** Per-type handlers that transform result values. Handlers receive `null` for SQL `NULL` values. */
 export declare const valueHandler: Map<ISqlTypeFactory, (value: any) => unknown>;
 
-export declare var DRIVERS: string[];
 export interface IColumnMetadata {
     [name: string]: {
         index: number;
@@ -325,7 +323,6 @@ export declare class ConnectionPool extends events.EventEmitter {
     public readonly connected: boolean;
     public readonly connecting: boolean;
     public readonly healthy: boolean;
-    public readonly driver: string;
     public readonly size: number;
     public readonly available: number;
     public readonly pending: number;
@@ -437,13 +434,9 @@ export interface IBulkOptions {
 }
 
 export declare class Request extends events.EventEmitter {
-    public transaction: Transaction;
-    public pstatement: PreparedStatement;
     public parameters: IRequestParameters;
-    public verbose: boolean;
     public canceled: boolean;
     public readonly paused: boolean;
-    public multiple: boolean;
     public stream: boolean;
     public arrayRowMode: boolean;
     public constructor(connection?: ConnectionPool, overrides?: IRequestOverrides);
@@ -526,7 +519,6 @@ export declare class Transaction extends events.EventEmitter {
 export declare class TransactionError extends MSSQLError {}
 
 export declare class PreparedStatement extends events.EventEmitter {
-    public transaction: Transaction;
     public prepared: boolean;
     public statement: string;
     public parameters: IRequestParameters;
