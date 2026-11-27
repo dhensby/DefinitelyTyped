@@ -394,6 +394,8 @@ export interface IBulkOptions {
     keepNulls?: boolean | undefined;
     /** Places a bulk update(BU) lock on table while performing bulk load, using T-SQL TABLOCK. (default: false) */
     lockTable?: boolean | undefined;
+    /** Sort order of the data, using T-SQL ORDER, to make the bulk load faster. Keys are not quoted. (default: {}) */
+    order?: { [columnName: string]: "ASC" | "DESC" } | undefined;
     /** @deprecated Ignored by tedious. Use `lockTable`. */
     tableLock?: boolean | undefined;
 }

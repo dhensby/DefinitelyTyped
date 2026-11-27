@@ -480,6 +480,14 @@ function test_bulk_lock_table() {
     request.bulk(new sql.Table("#temp_table"), { lockTable: true }); // $ExpectType Promise<IBulkResult>
 }
 
+function test_bulk_order() {
+    const request = new sql.Request();
+    const table = new sql.Table("#temp_table");
+    request.bulk(table, { order: { created_at: "ASC", "[Created At]": "DESC" } }); // $ExpectType Promise<IBulkResult>
+    // @ts-expect-error
+    request.bulk(table, { order: { created_at: "UP" } });
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
