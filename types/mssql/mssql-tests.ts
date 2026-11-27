@@ -268,6 +268,14 @@ function test_promise_returns() {
     request.batch(strings, 1).then(res => {});
 }
 
+function test_channels() {
+    sql.CHANNELS.TRACE_QUERY; // $ExpectType "mssql:query"
+    sql.CHANNELS.CONNECTION_RELEASE; // $ExpectType "mssql:connection:release"
+    msnodesqlv8.CHANNELS.TRACE_PREPARED_STATEMENT_EXECUTE; // $ExpectType "mssql:prepared-statement:execute"
+    // @ts-expect-error
+    sql.CHANNELS.TRACE_QUERY = "mssql:query";
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

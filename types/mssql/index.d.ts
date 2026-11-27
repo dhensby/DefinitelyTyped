@@ -181,6 +181,31 @@ export declare var ISOLATION_LEVEL: {
     SNAPSHOT: IIsolationLevel;
 };
 
+/**
+ * Names of the channels that mssql publishes to with `node:diagnostics_channel`.
+ * `TRACE_*` names are TracingChannel names.
+ */
+export declare const CHANNELS: {
+    readonly TRACE_QUERY: "mssql:query";
+    readonly TRACE_BATCH: "mssql:batch";
+    readonly TRACE_EXECUTE: "mssql:execute";
+    readonly TRACE_BULK: "mssql:bulk";
+    readonly TRACE_CONNECT: "mssql:connect";
+    readonly TRACE_POOL_ACQUIRE: "mssql:pool:acquire";
+    readonly TRACE_PREPARED_STATEMENT_PREPARE: "mssql:prepared-statement:prepare";
+    readonly TRACE_PREPARED_STATEMENT_EXECUTE: "mssql:prepared-statement:execute";
+    readonly CONNECTION_ACQUIRE: "mssql:connection:acquire";
+    readonly CONNECTION_RELEASE: "mssql:connection:release";
+    readonly CONNECTION_CREATE: "mssql:connection:create";
+    readonly CONNECTION_DESTROY: "mssql:connection:destroy";
+    readonly POOL_CLOSE: "mssql:pool:close";
+    readonly TRANSACTION_BEGIN: "mssql:transaction:begin";
+    readonly TRANSACTION_COMMIT: "mssql:transaction:commit";
+    readonly TRANSACTION_ROLLBACK: "mssql:transaction:rollback";
+    readonly REQUEST_CANCEL: "mssql:request:cancel";
+    readonly PREPARED_STATEMENT_UNPREPARE: "mssql:prepared-statement:unprepare";
+};
+
 export interface IOptions extends Omit<tds.ConnectionOptions, "useColumnNames"> {
     beforeConnect?: void | undefined;
     connectionString?: string | undefined;
