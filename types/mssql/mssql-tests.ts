@@ -495,6 +495,15 @@ function test_binary_length() {
     new sql.Request().input("hash", sql.Binary(32), Buffer.alloc(32));
 }
 
+function test_upper_case_type_aliases() {
+    sql.VARCHAR; // $ExpectType ISqlTypeFactoryWithLength
+    sql.XML; // $ExpectType ISqlTypeFactoryWithNoParams
+    sql.DECIMAL(10, 2); // $ExpectType ISqlTypeWithPrecisionScale
+    sql.BINARY(16); // $ExpectType ISqlTypeWithLength
+    msnodesqlv8.DATETIME2(3); // $ExpectType ISqlTypeWithScale
+    new sql.Request().input("name", sql.NVARCHAR(50), "abc");
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

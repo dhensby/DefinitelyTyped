@@ -83,6 +83,39 @@ export declare var Geography: ISqlTypeFactoryWithNoParams;
 export declare var Geometry: ISqlTypeFactoryWithNoParams;
 export declare var Variant: ISqlTypeFactoryWithNoParams;
 
+// Upper-case aliases of the data types above, for example XML for Xml.
+export declare var VARCHAR: ISqlTypeFactoryWithLength;
+export declare var NVARCHAR: ISqlTypeFactoryWithLength;
+export declare var TEXT: ISqlTypeFactoryWithNoParams;
+export declare var INT: ISqlTypeFactoryWithNoParams;
+export declare var BIGINT: ISqlTypeFactoryWithNoParams;
+export declare var TINYINT: ISqlTypeFactoryWithNoParams;
+export declare var SMALLINT: ISqlTypeFactoryWithNoParams;
+export declare var BIT: ISqlTypeFactoryWithNoParams;
+export declare var FLOAT: ISqlTypeFactoryWithNoParams;
+export declare var NUMERIC: ISqlTypeFactoryWithPrecisionScale;
+export declare var DECIMAL: ISqlTypeFactoryWithPrecisionScale;
+export declare var REAL: ISqlTypeFactoryWithNoParams;
+export declare var DATE: ISqlTypeFactoryWithNoParams;
+export declare var DATETIME: ISqlTypeFactoryWithNoParams;
+export declare var DATETIME2: ISqlTypeFactoryWithScale;
+export declare var DATETIMEOFFSET: ISqlTypeFactoryWithScale;
+export declare var SMALLDATETIME: ISqlTypeFactoryWithNoParams;
+export declare var TIME: ISqlTypeFactoryWithScale;
+export declare var UNIQUEIDENTIFIER: ISqlTypeFactoryWithNoParams;
+export declare var SMALLMONEY: ISqlTypeFactoryWithNoParams;
+export declare var MONEY: ISqlTypeFactoryWithNoParams;
+export declare var BINARY: ISqlTypeFactoryWithLength;
+export declare var VARBINARY: ISqlTypeFactoryWithLength;
+export declare var IMAGE: ISqlTypeFactoryWithNoParams;
+export declare var XML: ISqlTypeFactoryWithNoParams;
+export declare var CHAR: ISqlTypeFactoryWithLength;
+export declare var NCHAR: ISqlTypeFactoryWithLength;
+export declare var NTEXT: ISqlTypeFactoryWithNoParams;
+export declare var GEOGRAPHY: ISqlTypeFactoryWithNoParams;
+export declare var GEOMETRY: ISqlTypeFactoryWithNoParams;
+export declare var VARIANT: ISqlTypeFactoryWithNoParams;
+
 export type Connection = tds.Connection;
 
 export declare var TYPES: {
