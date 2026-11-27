@@ -268,8 +268,10 @@ export interface config {
     authentication?: tds.ConnectionAuthentication | undefined;
     validateConnection?: "socket" | boolean | undefined;
     /**
-     * Invoked before opening the connection. The parameter conn is the configured
-     * tedious Connection. It can be used for attaching event handlers.
+     * Invoked before opening the connection. With tedious, the parameter conn is the
+     * configured tedious Connection. It can be used for attaching event handlers.
+     * With msnodesqlv8, the argument is the { conn_str, conn_timeout } object that
+     * the driver opens, so changes to it take effect.
      */
     beforeConnect?: ((conn: Connection) => void) | undefined;
     /** msnodesqlv8 only: an ODBC connection string to use instead of the one built from this config. */
