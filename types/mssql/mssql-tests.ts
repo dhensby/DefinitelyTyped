@@ -475,6 +475,11 @@ function test_table_declare() {
     table.declare(); // $ExpectType string
 }
 
+function test_bulk_lock_table() {
+    const request = new sql.Request();
+    request.bulk(new sql.Table("#temp_table"), { lockTable: true }); // $ExpectType Promise<IBulkResult>
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

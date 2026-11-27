@@ -393,6 +393,8 @@ export interface IBulkOptions {
     /** Honors null value passed, ignores the default values set on table, using T-SQL KEEP_NULLS. (default: false) */
     keepNulls?: boolean | undefined;
     /** Places a bulk update(BU) lock on table while performing bulk load, using T-SQL TABLOCK. (default: false) */
+    lockTable?: boolean | undefined;
+    /** @deprecated Ignored by tedious. Use `lockTable`. */
     tableLock?: boolean | undefined;
 }
 
