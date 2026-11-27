@@ -437,6 +437,15 @@ function test_transaction_name() {
     transaction.name = 1;
 }
 
+function test_prepared_statement_replace_parameters() {
+    const ps = new sql.PreparedStatement();
+    ps.input("id", sql.Int).output("total", sql.Int);
+    ps.replaceInput("id", sql.BigInt); // $ExpectType PreparedStatement
+    ps.replaceOutput("total", sql.Decimal(10, 2)); // $ExpectType PreparedStatement
+    // @ts-expect-error
+    ps.replaceInput("id");
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
