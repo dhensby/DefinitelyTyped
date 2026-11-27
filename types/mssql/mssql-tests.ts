@@ -343,6 +343,14 @@ function test_tedious_error_codes() {
     fromTedious; // $ExpectType "EENCRYPT" | "ETDS" | "EINTERFACENOTSUPP" | "EINVALIDSTATE"
 }
 
+function test_error_code_from_socket() {
+    const err = new sql.RequestError(new Error("socket hang up"), "EREQUEST");
+    err.code; // $ExpectType MSSQL_ERROR_CODE
+    const dropped = err.code === "ECONNRESET" || err.code === "ESOCKET";
+    dropped; // $ExpectType boolean
+    const code: sql.MSSQL_ERROR_CODE = "ECONNRESET";
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

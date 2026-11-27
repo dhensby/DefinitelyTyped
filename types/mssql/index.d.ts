@@ -243,6 +243,10 @@ export interface config {
     beforeConnect?: ((conn: Connection) => void) | undefined;
 }
 
+/**
+ * Error codes that mssql and tedious set. mssql keeps the code of a tedious or
+ * socket error, for example ECONNRESET, so other codes can also occur.
+ */
 export type MSSQL_ERROR_CODE =
     | "ELOGIN"
     | "ETIMEOUT"
@@ -274,7 +278,8 @@ export type MSSQL_ERROR_CODE =
     | "EJSON"
     | "ENAME"
     | "EALREADYPREPARED"
-    | "ENOTPREPARED";
+    | "ENOTPREPARED"
+    | (string & {});
 
 export declare class MSSQLError extends Error {
     constructor(message: Error | string, code?: MSSQL_ERROR_CODE);
