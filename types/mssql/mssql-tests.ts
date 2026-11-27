@@ -392,6 +392,12 @@ function test_request_replace_output() {
     request.replaceOutput("myval", sql.VarChar(50), "abc"); // $ExpectType Request
 }
 
+function test_request_cancel() {
+    const request = new sql.Request();
+    request.query("waitfor delay '00:00:05'; select 1 as number").catch(err => {});
+    request.cancel(); // $ExpectType boolean
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

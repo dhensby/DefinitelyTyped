@@ -434,7 +434,7 @@ export declare class Request extends events.EventEmitter {
     public bulk(table: Table, options: IBulkOptions): Promise<IBulkResult>;
     public bulk(table: Table, callback: (err: Error, result: IBulkResult) => void): void;
     public bulk(table: Table, options: IBulkOptions, callback: (err: Error, result: IBulkResult) => void): void;
-    public cancel(): void;
+    public cancel(): boolean;
     public pause(): boolean;
     public resume(): boolean;
     public toReadableStream(streamOptions?: ReadableOptions): Readable;
