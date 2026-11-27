@@ -303,7 +303,7 @@ export declare class ConnectionPool extends events.EventEmitter {
     public close(): Promise<void>;
     public close(callback: (err: any) => void): void;
     public request(overrides?: IRequestOverrides): Request;
-    public transaction(): Transaction;
+    public transaction(overrides?: IRequestOverrides): Transaction;
 }
 
 export declare class ConnectionError extends MSSQLError {}
@@ -436,7 +436,7 @@ export declare class RequestError extends MSSQLError {
 
 export declare class Transaction extends events.EventEmitter {
     public isolationLevel: IIsolationLevel;
-    public constructor(connection?: ConnectionPool);
+    public constructor(connection?: ConnectionPool, overrides?: IRequestOverrides);
     /**
      * Begin a transaction.
      * @param [isolationLevel] - Controls the locking and row versioning behavior of TSQL statements issued by a connection.
@@ -451,7 +451,7 @@ export declare class Transaction extends events.EventEmitter {
     public commit(callback: (err?: any) => void): void;
     public rollback(): Promise<void>;
     public rollback(callback: (err?: any) => void): void;
-    public request(): Request;
+    public request(overrides?: IRequestOverrides): Request;
 }
 
 export declare class TransactionError extends MSSQLError {}
