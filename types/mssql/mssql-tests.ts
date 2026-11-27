@@ -453,6 +453,14 @@ async function test_prepared_statement_prepare() {
     prepared.execute<Entity>({ id: 1 }); // $ExpectType Promise<IProcedureResult<Entity>>
 }
 
+function test_prepared_statement_array_row_mode() {
+    const ps = new sql.PreparedStatement();
+    ps.arrayRowMode; // $ExpectType boolean
+    ps.arrayRowMode = true;
+    // @ts-expect-error
+    ps.arrayRowMode = "true";
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
