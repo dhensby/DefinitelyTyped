@@ -419,6 +419,14 @@ async function test_request_array_row_mode_columns() {
     procedureResult.columns[0].length; // $ExpectType number
 }
 
+function test_transaction_begin_callback() {
+    const transaction = new sql.Transaction();
+    // $ExpectType Transaction
+    transaction.begin(err => {});
+    // @ts-expect-error
+    transaction.begin(err => {}).then(() => {});
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

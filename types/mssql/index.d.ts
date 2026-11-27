@@ -464,6 +464,7 @@ export declare class Transaction extends events.EventEmitter {
      * @param [callback] A callback which is called after transaction has began, or an error has occurred. If omited, method returns Promise.
      */
     public begin(isolationLevel?: IIsolationLevel): Promise<Transaction>;
+    public begin(callback: (err?: ConnectionError | TransactionError) => void): Transaction;
     public begin(
         isolationLevel?: IIsolationLevel,
         callback?: (err?: ConnectionError | TransactionError) => void,
