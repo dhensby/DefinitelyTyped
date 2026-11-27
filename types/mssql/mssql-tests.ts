@@ -289,6 +289,16 @@ function test_request_overrides() {
     connection.request({ requestTimeout: "60000" });
 }
 
+function test_prepared_statement_overrides() {
+    var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
+    var transaction = new sql.Transaction(connection);
+    new sql.PreparedStatement(connection, { requestTimeout: 60000 }); // $ExpectType PreparedStatement
+    new sql.PreparedStatement(transaction, { requestTimeout: 60000 }); // $ExpectType PreparedStatement
+    new msnodesqlv8.PreparedStatement(undefined, { requestTimeout: 60000 }); // $ExpectType PreparedStatement
+    // @ts-expect-error
+    new sql.PreparedStatement(connection, { timeout: 60000 });
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

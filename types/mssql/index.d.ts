@@ -462,8 +462,8 @@ export declare class PreparedStatement extends events.EventEmitter {
     public statement: string;
     public parameters: IRequestParameters;
     public stream: any;
-    public constructor(connection?: ConnectionPool);
-    public constructor(transaction: Transaction);
+    public constructor(connection?: ConnectionPool, overrides?: IRequestOverrides);
+    public constructor(transaction: Transaction, overrides?: IRequestOverrides);
     public input(name: string, type: (() => ISqlType) | ISqlType): PreparedStatement;
     public output(name: string, type: (() => ISqlType) | ISqlType): PreparedStatement;
     public prepare(statement?: string): Promise<void>;
