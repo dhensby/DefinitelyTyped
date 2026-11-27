@@ -398,6 +398,15 @@ function test_request_cancel() {
     request.cancel(); // $ExpectType boolean
 }
 
+function test_request_paused() {
+    const request = new sql.Request();
+    request.stream = true;
+    request.pause();
+    request.paused; // $ExpectType boolean
+    // @ts-expect-error
+    request.paused = false;
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

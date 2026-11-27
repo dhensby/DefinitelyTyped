@@ -398,6 +398,7 @@ export declare class Request extends events.EventEmitter {
     public parameters: IRequestParameters;
     public verbose: boolean;
     public canceled: boolean;
+    public readonly paused: boolean;
     public multiple: boolean;
     public stream: boolean;
     public arrayRowMode: boolean;
