@@ -407,6 +407,18 @@ function test_request_paused() {
     request.paused = false;
 }
 
+async function test_request_array_row_mode_columns() {
+    const request = new sql.Request();
+    request.arrayRowMode = true;
+    const result = await request.query("select 1 as value, 'x' as value");
+    result.columns[0][1].name; // $ExpectType string
+    result.columns[0][1].index; // $ExpectType number
+    const msRequest = new msnodesqlv8.Request();
+    msRequest.arrayRowMode = true;
+    const procedureResult = await msRequest.execute<Entity>("procedure_name");
+    procedureResult.columns[0].length; // $ExpectType number
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

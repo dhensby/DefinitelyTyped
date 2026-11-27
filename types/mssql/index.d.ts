@@ -157,6 +157,8 @@ export interface IResult<T> {
     recordset: IRecordSet<T extends any[] ? T[0] : T>;
     rowsAffected: number[];
     output: { [key: string]: any };
+    /** Column metadata of each recordset. Only query() and execute() set it, in arrayRowMode. */
+    columns?: Array<Array<IColumnMetadata[string]>> | undefined;
 }
 
 export interface IBulkResult {
