@@ -491,6 +491,36 @@ export declare function connect(config: config | string): Promise<ConnectionPool
  */
 export declare function connect(config: config | string, callback?: (err?: Error) => void): void;
 
+/**
+ * Close the global connection pool.
+ * Resolves with that pool, or with null if there is no global pool.
+ */
+export declare function close(): Promise<ConnectionPool | null>;
+
+/**
+ * Close the global connection pool.
+ * @param callback A callback which is called after the pool has closed, or an error has occurred
+ * @returns That pool, or null if there is no global pool
+ */
+export declare function close(callback: (err?: Error | null) => void): ConnectionPool | null;
+
+/**
+ * Attach an event handler to the global connection pool, and to the pools of later connect calls.
+ * @returns The global pool, or null if there is no global pool
+ */
+export declare function on(event: string, handler: (...args: any[]) => void): ConnectionPool | null;
+
+/**
+ * Detach an event handler from the global connection pool, and from the pools of later connect calls.
+ * @returns The global pool, or null if there is no global pool
+ */
+export declare function removeListener(event: string, handler: (...args: any[]) => void): ConnectionPool | null;
+
+/**
+ * Alias of removeListener.
+ */
+export declare function off(event: string, handler: (...args: any[]) => void): ConnectionPool | null;
+
 export declare function query(command: string): Promise<IResult<any>>;
 export declare function query(command: readonly string[], ...interpolations: any[]): Promise<IResult<any>>;
 export declare function query<Entity>(command: string): Promise<IResult<Entity>>;
@@ -499,6 +529,18 @@ export declare function query<Entity>(
     ...interpolations: any[]
 ): Promise<IResult<Entity>>;
 export declare function query<Entity>(
+    command: string,
+    callback: (err?: Error, recordset?: IResult<Entity>) => void,
+): void;
+
+export declare function batch(command: string): Promise<IResult<any>>;
+export declare function batch(command: readonly string[], ...interpolations: any[]): Promise<IResult<any>>;
+export declare function batch<Entity>(command: string): Promise<IResult<Entity>>;
+export declare function batch<Entity>(
+    command: readonly string[],
+    ...interpolations: any[]
+): Promise<IResult<Entity>>;
+export declare function batch<Entity>(
     command: string,
     callback: (err?: Error, recordset?: IResult<Entity>) => void,
 ): void;

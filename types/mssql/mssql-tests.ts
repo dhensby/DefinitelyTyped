@@ -310,6 +310,17 @@ function test_transaction_overrides() {
     transaction.request({ timeout: 1000 });
 }
 
+async function test_global_functions() {
+    sql.on("error", err => {}); // $ExpectType ConnectionPool
+    sql.off("error", () => {}); // $ExpectType ConnectionPool
+    sql.removeListener("error", () => {}); // $ExpectType ConnectionPool
+    sql.batch("SELECT 1"); // $ExpectType Promise<IResult<any>>
+    sql.batch<Entity>`SELECT ${1}`; // $ExpectType Promise<IResult<Entity>>
+    sql.batch("SELECT 1", (err, result) => {});
+    const pool = await sql.close(); // pool: ConnectionPool | null
+    sql.close(err => {}); // $ExpectType ConnectionPool
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
