@@ -334,7 +334,10 @@ export declare class ConnectionPool extends events.EventEmitter {
     public static parseConnectionString(
         connectionString: string,
     ): config & { options: IOptions; pool: Partial<PoolOpts<Connection>> };
-    public constructor(configOrConnectionString: config | string, callback?: (err?: any) => void);
+    public constructor(
+        configOrConnectionString: config | string,
+        callback?: (err?: any, pool?: ConnectionPool) => void,
+    );
     public query(command: string): Promise<IResult<any>>;
     public query(strings: readonly string[], ...interpolations: any[]): Promise<IResult<any>>;
     public query<Entity>(command: string): Promise<IResult<Entity>>;
@@ -346,7 +349,7 @@ export declare class ConnectionPool extends events.EventEmitter {
     public batch<Entity>(batch: string): Promise<IResult<Entity>>;
     public batch<Entity>(strings: readonly string[], ...interpolations: any[]): Promise<IResult<Entity>>;
     public connect(): Promise<ConnectionPool>;
-    public connect(callback: (err: any) => void): void;
+    public connect(callback: (err: any, pool?: ConnectionPool) => void): void;
     public close(): Promise<void>;
     public close(callback: (err: any) => void): void;
     public request(overrides?: IRequestOverrides): Request;
@@ -558,7 +561,10 @@ export declare function connect(config: config | string): Promise<ConnectionPool
  * @param config Connection configuration object or connection string.
  * @param callback A callback which is called after connection has established, or an error has occurred
  */
-export declare function connect(config: config | string, callback?: (err?: Error) => void): void;
+export declare function connect(
+    config: config | string,
+    callback?: (err?: Error, pool?: ConnectionPool) => void,
+): void;
 
 /**
  * Close the global connection pool.

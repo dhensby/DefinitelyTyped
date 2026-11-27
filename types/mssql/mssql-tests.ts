@@ -512,6 +512,18 @@ function test_get_type_by_value() {
     sql.getTypeByValue(1).type;
 }
 
+function test_connect_callback_pool() {
+    const pool = new sql.ConnectionPool(config, (err, connected) => {
+        connected; // $ExpectType ConnectionPool
+    });
+    pool.connect((err, connected) => {
+        connected; // $ExpectType ConnectionPool
+    });
+    sql.connect(config, (err, connected) => {
+        connected; // $ExpectType ConnectionPool
+    });
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
