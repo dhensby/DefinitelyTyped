@@ -385,6 +385,13 @@ function test_request_template() {
     request.template("SELECT 1");
 }
 
+function test_request_replace_output() {
+    const request = new sql.Request();
+    request.output("myval", sql.Int);
+    request.replaceOutput("myval", sql.BigInt); // $ExpectType Request
+    request.replaceOutput("myval", sql.VarChar(50), "abc"); // $ExpectType Request
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

@@ -415,6 +415,7 @@ export declare class Request extends events.EventEmitter {
     public replaceInput(name: string, value: any): Request;
     public replaceInput(name: string, type: (() => ISqlType) | ISqlType, value: any): Request;
     public output(name: string, type: (() => ISqlType) | ISqlType, value?: any): Request;
+    public replaceOutput(name: string, type: (() => ISqlType) | ISqlType, value?: any): Request;
     public pipe(stream: NodeJS.WritableStream): NodeJS.WritableStream;
     /** Returns the SQL of a tagged template and adds its values as input parameters. */
     public template(strings: readonly string[], ...interpolations: any[]): string;
