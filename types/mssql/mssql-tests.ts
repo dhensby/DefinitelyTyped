@@ -335,6 +335,14 @@ function test_mssql_error_codes() {
     added; // $ExpectType "ECLOSING" | "ECONNECTING" | "EDUPEPARAM" | "EDEPRECATED" | "EPARAM" | "EJSON" | "ENAME"
 }
 
+function test_tedious_error_codes() {
+    const err = new sql.ConnectionError("Server responded with unknown TDS version.", "ETDS");
+    err.code; // $ExpectType MSSQL_ERROR_CODE
+    type FromTedious = "EENCRYPT" | "ETDS" | "EINTERFACENOTSUPP" | "EINVALIDSTATE";
+    let fromTedious: Extract<sql.MSSQL_ERROR_CODE, FromTedious>;
+    fromTedious; // $ExpectType "EENCRYPT" | "ETDS" | "EINTERFACENOTSUPP" | "EINVALIDSTATE"
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
