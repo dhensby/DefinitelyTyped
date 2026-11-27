@@ -276,6 +276,19 @@ function test_channels() {
     sql.CHANNELS.TRACE_QUERY = "mssql:query";
 }
 
+function test_request_overrides() {
+    var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
+    var transaction = new sql.Transaction(connection);
+    connection.request({ requestTimeout: 60000 }); // $ExpectType Request
+    new sql.Request(connection, { requestTimeout: 60000 }); // $ExpectType Request
+    new sql.Request(transaction, { requestTimeout: 60000 }); // $ExpectType Request
+    new msnodesqlv8.Request(undefined, { requestTimeout: 60000 }); // $ExpectType Request
+    var request = new sql.Request(undefined, { requestTimeout: 60000 });
+    request.query<Entity>("SELECT 1 as value"); // $ExpectType Promise<IResult<Entity>>
+    // @ts-expect-error
+    connection.request({ requestTimeout: "60000" });
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

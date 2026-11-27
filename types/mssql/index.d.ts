@@ -302,7 +302,7 @@ export declare class ConnectionPool extends events.EventEmitter {
     public connect(callback: (err: any) => void): void;
     public close(): Promise<void>;
     public close(callback: (err: any) => void): void;
-    public request(): Request;
+    public request(overrides?: IRequestOverrides): Request;
     public transaction(): Transaction;
 }
 
@@ -359,6 +359,14 @@ interface IRequestParameters {
 }
 
 /**
+ * Settings that override the connection config for a request, transaction or prepared statement.
+ */
+export interface IRequestOverrides {
+    /** Request timeout in ms. It does not apply to the data transfer of `bulk()`. */
+    requestTimeout?: number | undefined;
+}
+
+/**
  * Options object to be passed through to driver (currently tedious only)
  */
 export interface IBulkOptions {
@@ -381,9 +389,9 @@ export declare class Request extends events.EventEmitter {
     public multiple: boolean;
     public stream: boolean;
     public arrayRowMode: boolean;
-    public constructor(connection?: ConnectionPool);
-    public constructor(transaction: Transaction);
-    public constructor(preparedStatement: PreparedStatement);
+    public constructor(connection?: ConnectionPool, overrides?: IRequestOverrides);
+    public constructor(transaction: Transaction, overrides?: IRequestOverrides);
+    public constructor(preparedStatement: PreparedStatement, overrides?: IRequestOverrides);
     public execute(procedure: string): Promise<IProcedureResult<any>>;
     public execute<Entity>(procedure: string): Promise<IProcedureResult<Entity>>;
     public execute<Entity>(
