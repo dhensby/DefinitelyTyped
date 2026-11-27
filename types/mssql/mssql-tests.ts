@@ -504,6 +504,14 @@ function test_upper_case_type_aliases() {
     new sql.Request().input("name", sql.NVARCHAR(50), "abc");
 }
 
+function test_get_type_by_value() {
+    sql.getTypeByValue(1); // $ExpectType () => ISqlType
+    const isNVarChar: boolean = sql.getTypeByValue("abc") === sql.NVarChar;
+    new sql.Request().input("value", sql.getTypeByValue(1), 1);
+    // @ts-expect-error
+    sql.getTypeByValue(1).type;
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
