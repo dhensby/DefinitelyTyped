@@ -376,6 +376,15 @@ function test_request_error_preceding_errors() {
     });
 }
 
+function test_request_template() {
+    const request = new sql.Request();
+    const command = request.template`SELECT * FROM table WHERE id = ${1} AND name IN (${["a", "b"]})`;
+    command; // $ExpectType string
+    request.query<Entity>(command).then(res => {});
+    // @ts-expect-error
+    request.template("SELECT 1");
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
