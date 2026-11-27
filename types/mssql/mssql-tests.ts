@@ -351,6 +351,12 @@ function test_error_code_from_socket() {
     const code: sql.MSSQL_ERROR_CODE = "ECONNRESET";
 }
 
+function test_removed_error_codes() {
+    let removed: Extract<sql.MSSQL_ERROR_CODE, "EALREADYCONNECTED" | "EALREADYCONNECTING">;
+    removed; // $ExpectType never
+    const code: sql.MSSQL_ERROR_CODE = "EALREADYCONNECTED";
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

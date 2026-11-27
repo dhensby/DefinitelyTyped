@@ -251,8 +251,6 @@ export type MSSQL_ERROR_CODE =
     | "ELOGIN"
     | "ETIMEOUT"
     | "EDRIVER"
-    | "EALREADYCONNECTED"
-    | "EALREADYCONNECTING"
     | "ENOTOPEN"
     | "EINSTLOOKUP"
     | "ESOCKET"
