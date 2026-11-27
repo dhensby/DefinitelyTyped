@@ -446,6 +446,13 @@ function test_prepared_statement_replace_parameters() {
     ps.replaceInput("id");
 }
 
+async function test_prepared_statement_prepare() {
+    const ps = new sql.PreparedStatement();
+    ps.input("id", sql.Int);
+    const prepared = await ps.prepare("select @id as value"); // $ExpectType PreparedStatement
+    prepared.execute<Entity>({ id: 1 }); // $ExpectType Promise<IProcedureResult<Entity>>
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
