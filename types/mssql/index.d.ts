@@ -456,6 +456,11 @@ export declare class RequestError extends MSSQLError {
 }
 
 export declare class Transaction extends events.EventEmitter {
+    /**
+     * Name of the transaction, at most 32 characters. Null or undefined for no name.
+     * The msnodesqlv8 driver does not send it.
+     */
+    public name: string | null | undefined;
     public isolationLevel: IIsolationLevel;
     public constructor(connection?: ConnectionPool, overrides?: IRequestOverrides);
     /**

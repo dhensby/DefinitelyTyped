@@ -427,6 +427,16 @@ function test_transaction_begin_callback() {
     transaction.begin(err => {}).then(() => {});
 }
 
+function test_transaction_name() {
+    const transaction = new sql.Transaction();
+    transaction.name; // $ExpectType string
+    transaction.name = "nightly import";
+    transaction.name = null;
+    transaction.name = undefined;
+    // @ts-expect-error
+    transaction.name = 1;
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
