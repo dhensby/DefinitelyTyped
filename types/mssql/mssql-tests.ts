@@ -357,6 +357,16 @@ function test_removed_error_codes() {
     const code: sql.MSSQL_ERROR_CODE = "EALREADYCONNECTED";
 }
 
+function test_request_error_class_and_state() {
+    const err = new sql.RequestError(new Error("boom"), "EREQUEST");
+    err.class; // $ExpectType number
+    err.state; // $ExpectType string | number
+    const severe = err.class >= 16;
+    new msnodesqlv8.RequestError(new Error("boom"), "EREQUEST").state; // $ExpectType string | number
+    // @ts-expect-error
+    err.class.toUpperCase();
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

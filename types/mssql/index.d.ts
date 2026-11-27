@@ -440,8 +440,9 @@ export declare class Request extends events.EventEmitter {
 export declare class RequestError extends MSSQLError {
     public number?: number | undefined;
     public lineNumber?: number | undefined;
-    public state?: string | undefined;
-    public class?: string | undefined;
+    /** A number with tedious, the SQLSTATE string with msnodesqlv8. */
+    public state?: number | string | undefined;
+    public class?: number | undefined;
     public serverName?: string | undefined;
     public procName?: string | undefined;
 }
