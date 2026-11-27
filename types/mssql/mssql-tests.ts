@@ -461,6 +461,14 @@ function test_prepared_statement_array_row_mode() {
     ps.arrayRowMode = "true";
 }
 
+function test_prepared_statement_stream() {
+    const ps = new sql.PreparedStatement();
+    ps.stream; // $ExpectType boolean
+    ps.stream = true;
+    // @ts-expect-error
+    ps.stream = "true";
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

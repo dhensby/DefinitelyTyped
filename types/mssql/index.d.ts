@@ -488,7 +488,7 @@ export declare class PreparedStatement extends events.EventEmitter {
     public prepared: boolean;
     public statement: string;
     public parameters: IRequestParameters;
-    public stream: any;
+    public stream?: boolean | undefined;
     public arrayRowMode?: boolean | undefined;
     public constructor(connection?: ConnectionPool, overrides?: IRequestOverrides);
     public constructor(transaction: Transaction, overrides?: IRequestOverrides);
