@@ -445,6 +445,8 @@ export declare class RequestError extends MSSQLError {
     public class?: number | undefined;
     public serverName?: string | undefined;
     public procName?: string | undefined;
+    /** Errors that the same request reported before this one. */
+    public precedingErrors?: RequestError[] | undefined;
 }
 
 export declare class Transaction extends events.EventEmitter {

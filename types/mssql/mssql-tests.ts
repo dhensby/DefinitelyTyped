@@ -367,6 +367,15 @@ function test_request_error_class_and_state() {
     err.class.toUpperCase();
 }
 
+function test_request_error_preceding_errors() {
+    const err = new sql.RequestError(new Error("second"), "EREQUEST");
+    err.precedingErrors; // $ExpectType RequestError[]
+    err.precedingErrors.forEach(preceding => {
+        preceding; // $ExpectType RequestError
+        preceding.number; // $ExpectType number
+    });
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
