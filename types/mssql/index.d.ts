@@ -357,6 +357,8 @@ export declare class Table {
     public name?: string | undefined;
     public path?: string | undefined;
     public temporary?: boolean | undefined;
+    /** Returns the `create table` statement for this table. */
+    public declare(): string;
 }
 
 interface IRequestParameters {

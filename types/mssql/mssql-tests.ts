@@ -469,6 +469,12 @@ function test_prepared_statement_stream() {
     ps.stream = "true";
 }
 
+function test_table_declare() {
+    const table = new sql.Table("#temp_table");
+    table.columns.add("id", sql.Int, { nullable: false, primary: true });
+    table.declare(); // $ExpectType string
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);
