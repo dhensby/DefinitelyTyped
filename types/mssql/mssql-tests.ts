@@ -488,6 +488,13 @@ function test_bulk_order() {
     request.bulk(table, { order: { created_at: "UP" } });
 }
 
+function test_binary_length() {
+    sql.Binary(16); // $ExpectType ISqlTypeWithLength
+    sql.Binary(); // $ExpectType ISqlTypeWithLength
+    sql.TYPES.Binary(16); // $ExpectType ISqlTypeWithLength
+    new sql.Request().input("hash", sql.Binary(32), Buffer.alloc(32));
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

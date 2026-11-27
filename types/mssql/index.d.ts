@@ -70,7 +70,7 @@ export declare var Time: ISqlTypeFactoryWithScale;
 export declare var UniqueIdentifier: ISqlTypeFactoryWithNoParams;
 export declare var SmallMoney: ISqlTypeFactoryWithNoParams;
 export declare var Money: ISqlTypeFactoryWithNoParams;
-export declare var Binary: ISqlTypeFactoryWithNoParams;
+export declare var Binary: ISqlTypeFactoryWithLength;
 export declare var VarBinary: ISqlTypeFactoryWithLength;
 export declare var Image: ISqlTypeFactoryWithNoParams;
 export declare var Xml: ISqlTypeFactoryWithNoParams;
@@ -107,7 +107,7 @@ export declare var TYPES: {
     UniqueIdentifier: ISqlTypeFactoryWithNoParams;
     SmallMoney: ISqlTypeFactoryWithNoParams;
     Money: ISqlTypeFactoryWithNoParams;
-    Binary: ISqlTypeFactoryWithNoParams;
+    Binary: ISqlTypeFactoryWithLength;
     VarBinary: ISqlTypeFactoryWithLength;
     Image: ISqlTypeFactoryWithNoParams;
     Xml: ISqlTypeFactoryWithNoParams;
