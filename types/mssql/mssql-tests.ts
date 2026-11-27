@@ -536,6 +536,17 @@ function test_removed_declarations() {
     new sql.PreparedStatement(pool).transaction;
 }
 
+function test_config_connection_string() {
+    const v8config: sql.config = {
+        server: "localhost",
+        connectionString: "Driver={ODBC Driver 18 for SQL Server};Server=localhost;Trusted_Connection=yes;",
+    };
+    v8config.connectionString; // $ExpectType string
+    const pool = new msnodesqlv8.ConnectionPool(v8config);
+    // @ts-expect-error
+    const options: sql.IOptions = { connectionString: "Server=localhost" };
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

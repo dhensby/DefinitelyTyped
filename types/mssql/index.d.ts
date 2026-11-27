@@ -240,8 +240,6 @@ export declare const CHANNELS: {
 };
 
 export interface IOptions extends Omit<tds.ConnectionOptions, "useColumnNames"> {
-    beforeConnect?: void | undefined;
-    connectionString?: string | undefined;
     trustedConnection?: boolean | undefined;
 }
 
@@ -274,6 +272,8 @@ export interface config {
      * tedious Connection. It can be used for attaching event handlers.
      */
     beforeConnect?: ((conn: Connection) => void) | undefined;
+    /** msnodesqlv8 only: an ODBC connection string to use instead of the one built from this config. */
+    connectionString?: string | undefined;
 }
 
 /**
