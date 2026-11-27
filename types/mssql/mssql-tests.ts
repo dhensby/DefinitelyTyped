@@ -321,6 +321,12 @@ async function test_global_functions() {
     sql.close(err => {}); // $ExpectType ConnectionPool
 }
 
+function test_global_pool_not_exported() {
+    // mssql does not export its global pool, so sql.pool is always undefined
+    // @ts-expect-error
+    sql.pool;
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

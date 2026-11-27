@@ -212,8 +212,6 @@ export interface IOptions extends Omit<tds.ConnectionOptions, "useColumnNames"> 
     trustedConnection?: boolean | undefined;
 }
 
-export declare var pool: ConnectionPool;
-
 export interface PoolOpts<T> extends Omit<PoolOptions<T>, "create" | "destroy" | "min" | "max"> {
     create?: CallbackOrPromise<T> | undefined;
     destroy?: ((resource: T) => any) | undefined;
