@@ -327,6 +327,14 @@ function test_global_pool_not_exported() {
     sql.pool;
 }
 
+function test_mssql_error_codes() {
+    const err = new sql.ConnectionError("Cannot close a pool while it is connecting", "ECONNECTING");
+    err.code; // $ExpectType MSSQL_ERROR_CODE
+    type Added = "ECLOSING" | "ECONNECTING" | "EDUPEPARAM" | "EDEPRECATED" | "EPARAM" | "EJSON" | "ENAME";
+    let added: Extract<sql.MSSQL_ERROR_CODE, Added>;
+    added; // $ExpectType "ECLOSING" | "ECONNECTING" | "EDUPEPARAM" | "EDEPRECATED" | "EPARAM" | "EJSON" | "ENAME"
+}
+
 function test_request_constructor() {
     // Request can be constructed with a connection, preparedStatment, transaction or no arguments
     var connection: sql.ConnectionPool = new sql.ConnectionPool(config);

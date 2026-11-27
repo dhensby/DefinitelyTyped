@@ -253,6 +253,8 @@ export type MSSQL_ERROR_CODE =
     | "EINSTLOOKUP"
     | "ESOCKET"
     | "ECONNCLOSED"
+    | "ECLOSING"
+    | "ECONNECTING"
     | "ENOTBEGUN"
     | "EALREADYBEGUN"
     | "EREQINPROG"
@@ -262,6 +264,11 @@ export type MSSQL_ERROR_CODE =
     | "EARGS"
     | "EINJECT"
     | "ENOCONN"
+    | "EDUPEPARAM"
+    | "EDEPRECATED"
+    | "EPARAM"
+    | "EJSON"
+    | "ENAME"
     | "EALREADYPREPARED"
     | "ENOTPREPARED";
 
